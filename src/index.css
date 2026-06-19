@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* New Color Palette: #2F5233 | #337B01 | #76B947 | #BEEAC5 */
+  --color-brand-logo-leaf: #76B947;          /* Light Green – vibrant accent */
+  --color-brand-logo-forest: #2F5233;        /* Dark Forest Green – deep text/bg */
+  --color-brand-dark-pine: #2F5233;          /* Dark Forest Green for headings & text */
+  --color-brand-sky-light: #f0faf0;          /* Very soft mint tint for page background */
+  --color-brand-sky-accent: #BEEAC5;         /* Mint Light for borders & highlights */
+
+  /* Primary action & accent colors */
+  --color-brand-emerald-500: #76B947;        /* Light Green as icon/highlight accent */
+  --color-brand-emerald-600: #337B01;        /* Medium Green for primary buttons */
+  --color-brand-emerald-700: #2F5233;        /* Dark Forest Green for hover states */
+  --color-brand-emerald-900: #2F5233;
+
+  /* Background & surface colors */
+  --color-brand-blue-50:  #f0faf0;           /* Soft mint page background */
+  --color-brand-blue-100: #BEEAC5;           /* Mint card borders */
+  --color-brand-blue-800: #337B01;           /* Medium Green */
+  --color-brand-blue-900: #2F5233;           /* Dark Forest Green headers */
+  --color-brand-blue-950: #2F5233;
+  --color-brand-blue-955: #1e3622;           /* Deeper dark green for footer/banners */
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-blue-50 text-brand-dark-pine font-sans antialiased scroll-smooth;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-brand-dark-pine;
+  }
+}
+
+/* Glassmorphism */
+.glass-effect {
+  background: rgba(190, 234, 197, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(47, 82, 51, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}
+
+/* Scrollbar – new palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #BEEAC5;
+}
+::-webkit-scrollbar-thumb {
+  background: #337B01;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #76B947;
+}
